@@ -53,6 +53,7 @@ test -f chroot/etc/apt/sources.list.d/claude-code.list
 test -f chroot/etc/apt/sources.list.d/vscode.sources
 test -f chroot/usr/share/kranvoos/vscode.sources
 test -f chroot/usr/share/kranvoos/microsoft.gpg
+grep -q 'zone: "Madrid"' chroot/etc/calamares/modules/locale.conf
 test -x chroot/etc/skel/Escritorio/configurar-kranvoos.desktop
 ls binary/pool/main/g/grub2/ | grep -q '^grub-pc_'
 ls binary/pool/main/g/grub2/ | grep -q '^grub-efi-amd64_'
