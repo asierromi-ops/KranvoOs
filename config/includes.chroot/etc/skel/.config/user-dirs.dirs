@@ -1,0 +1,2 @@
+# El escritorio de KDE mostrará los iconos de ~/Escritorio desde el primer arranque.
+XDG_DESKTOP_DIR="$HOME/Escritorio"

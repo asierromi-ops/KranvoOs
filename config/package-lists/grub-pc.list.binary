@@ -1,0 +1,2 @@
+# Igual que grub-efi.list.binary, pero para equipos con BIOS clásica.
+grub-pc

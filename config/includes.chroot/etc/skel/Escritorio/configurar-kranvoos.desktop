@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Configurar KranvoOs
+Comment=Instala Claude Code y Visual Studio Code
+Exec=konsole -e /usr/local/bin/configurar-kranvoos
+Icon=system-software-install
+Terminal=false

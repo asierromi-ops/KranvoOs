@@ -1,0 +1,39 @@
+# Paquetes que van DENTRO del sistema (Live e instalado).
+# Ojo: este archivo debe terminar en .list.chroot; un .list a secas también
+# se copiaría entero al "pool" de la ISO y la haría enorme.
+
+# Escritorio KDE Plasma
+kde-plasma-desktop
+sddm
+konsole
+dolphin
+network-manager
+plasma-nm
+
+# Español
+locales
+task-spanish
+firefox-esr-l10n-es-es
+
+# Instalador gráfico
+calamares
+calamares-settings-debian
+
+# Sistema
+sudo
+user-setup
+firmware-linux
+intel-microcode
+amd64-microcode
+
+# Desarrollo
+git
+curl
+build-essential
+python3
+pipx
+nodejs
+npm
+docker.io
+gh
+firefox-esr

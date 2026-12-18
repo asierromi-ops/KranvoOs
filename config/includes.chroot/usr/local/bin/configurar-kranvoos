@@ -1,0 +1,31 @@
+#!/bin/bash
+# Instala Claude Code y VS Code desde sus repositorios oficiales (ya configurados en KranvoOs).
+
+echo "=== Configurar KranvoOs ==="
+echo "Se instalarán Claude Code y Visual Studio Code."
+echo
+
+# Evita que el paquete de VS Code haga una pregunta; el repositorio ya está configurado.
+echo "code code/add-microsoft-repo boolean true" | sudo debconf-set-selections
+
+while true; do
+  if ! curl -fsS --max-time 15 -o /dev/null https://downloads.claude.ai/keys/claude-code.asc; then
+    echo
+    echo "❌ No hay conexión a internet."
+    echo "   Conéctate a una red (icono de red, abajo a la derecha) y vuelve a intentarlo."
+  elif sudo apt-get update && sudo apt-get install -y claude-code code; then
+    echo
+    echo "✅ Listo. Versiones instaladas:"
+    claude --version
+    code --version | head -n 1
+    echo
+    echo "Abre una terminal y escribe:  claude"
+    read -rp "Pulsa Enter para cerrar esta ventana."
+    exit 0
+  else
+    echo
+    echo "❌ La instalación ha fallado. Revisa los mensajes de arriba."
+  fi
+  echo
+  read -rp "Pulsa Enter para reintentar (o cierra la ventana para salir)... "
+done

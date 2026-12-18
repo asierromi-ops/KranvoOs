@@ -1,0 +1,7 @@
+# Paquetes que se copian a la ISO (no se instalan en el Live).
+# El instalador Calamares los instala desde la ISO en el disco, sin internet:
+# grub-efi en equipos UEFI. Va en su propio archivo porque choca con grub-pc.
+grub-efi
+cryptsetup
+cryptsetup-initramfs
+keyutils

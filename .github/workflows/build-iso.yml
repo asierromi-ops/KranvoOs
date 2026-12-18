@@ -1,0 +1,39 @@
+name: Construir ISO
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write  # necesario para publicar en Releases
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: debian:trixie
+      options: --privileged  # live-build necesita montar sistemas de archivos
+    steps:
+      - name: Instalar herramientas
+        run: apt-get update && apt-get install -y live-build git curl gnupg ca-certificates
+
+      - uses: actions/checkout@v4
+
+      - name: Construir la ISO
+        run: bash build.sh
+
+      - name: Subir la ISO como artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kranvoos-iso
+          path: '*.iso'
+          compression-level: 0
+          if-no-files-found: error
+
+      - name: Publicar en GitHub Releases
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: '*.iso'
