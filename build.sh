@@ -37,7 +37,6 @@ lb config \
   --bootloaders "grub-efi,syslinux" \
   --firmware-chroot false \
   --firmware-binary false \
-  --apt-indices false \
   --image-name kranvoos \
   --iso-application KranvoOs \
   --iso-volume KranvoOs \
@@ -53,6 +52,8 @@ test -f chroot/etc/apt/sources.list.d/claude-code.list
 test -f chroot/etc/apt/sources.list.d/vscode.sources
 test -f chroot/usr/share/kranvoos/vscode.sources
 test -f chroot/usr/share/kranvoos/microsoft.gpg
+# Calamares necesita los índices de apt para quitar los paquetes del modo Live al instalar.
+ls chroot/var/lib/apt/lists/*_Packages > /dev/null
 grep -q 'zone: "Madrid"' chroot/etc/calamares/modules/locale.conf
 test -x chroot/etc/skel/Escritorio/configurar-kranvoos.desktop
 ls binary/pool/main/g/grub2/ | grep -q '^grub-pc_'
