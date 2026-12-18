@@ -23,6 +23,10 @@ fi
 curl -fsSL https://packages.microsoft.com/keys/microsoft.asc \
   | gpg --dearmor --yes -o "$INC/usr/share/keyrings/microsoft.gpg"
 chmod 0644 "$INC/etc/apt/keyrings/claude-code.asc" "$INC/usr/share/keyrings/microsoft.gpg"
+# Copia de seguridad: si la instalación de VS Code falla a medias, su paquete borra
+# el repositorio y la clave; configurar-kranvoos los restaura desde aquí.
+install -D -m 0644 -t "$INC/usr/share/kranvoos" \
+  "$INC/etc/apt/sources.list.d/vscode.sources" "$INC/usr/share/keyrings/microsoft.gpg"
 
 # --- Configuración de live-build ---
 lb config \
@@ -38,7 +42,7 @@ lb config \
   --iso-application KranvoOs \
   --iso-volume KranvoOs \
   --iso-publisher KranvoOs \
-  --bootappend-live "boot=live components quiet splash locales=es_ES.UTF-8 keyboard-layouts=es timezone=Europe/Madrid hostname=kranvoos"
+  --bootappend-live "boot=live components quiet splash locales=es_ES.UTF-8 keyboard-layouts=es timezone=Europe/Madrid hostname=kranvoos overlay-size=80%"
 
 # Bloques más grandes = mejor compresión (ISO más pequeña).
 MKSQUASHFS_OPTIONS="-b 1M" lb build
@@ -47,6 +51,8 @@ MKSQUASHFS_OPTIONS="-b 1M" lb build
 ls -lh ./*.iso
 test -f chroot/etc/apt/sources.list.d/claude-code.list
 test -f chroot/etc/apt/sources.list.d/vscode.sources
+test -f chroot/usr/share/kranvoos/vscode.sources
+test -f chroot/usr/share/kranvoos/microsoft.gpg
 test -x chroot/etc/skel/Escritorio/configurar-kranvoos.desktop
 ls binary/pool/main/g/grub2/ | grep -q '^grub-pc_'
 ls binary/pool/main/g/grub2/ | grep -q '^grub-efi-amd64_'

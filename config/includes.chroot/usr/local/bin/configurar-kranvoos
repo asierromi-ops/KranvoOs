@@ -9,11 +9,16 @@ echo
 echo "code code/add-microsoft-repo boolean true" | sudo debconf-set-selections
 
 while true; do
+  # Si un intento anterior falló, el paquete de VS Code puede haber borrado su repositorio.
+  sudo cp -n /usr/share/kranvoos/vscode.sources /etc/apt/sources.list.d/
+  sudo cp -n /usr/share/kranvoos/microsoft.gpg /usr/share/keyrings/
+  sudo apt-get clean  # libera espacio (importante en modo Live, que guarda todo en RAM)
   if ! curl -fsS --max-time 15 -o /dev/null https://downloads.claude.ai/keys/claude-code.asc; then
     echo
     echo "❌ No hay conexión a internet."
     echo "   Conéctate a una red (icono de red, abajo a la derecha) y vuelve a intentarlo."
   elif sudo apt-get update && sudo apt-get install -y claude-code code; then
+    sudo apt-get clean
     echo
     echo "✅ Listo. Versiones instaladas:"
     claude --version

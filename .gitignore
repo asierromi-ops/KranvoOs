@@ -1,3 +1,4 @@
 # Claves descargadas por build.sh en cada build
 config/includes.chroot/etc/apt/keyrings/
 config/includes.chroot/usr/share/keyrings/
+config/includes.chroot/usr/share/kranvoos/

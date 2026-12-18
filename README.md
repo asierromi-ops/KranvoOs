@@ -74,7 +74,7 @@ el archivo `.iso`.
 
 ### Instalar Claude Code y VS Code
 
-1. Doble clic en **"Configurar KranvoOs"** del escritorio. Se abre una terminal.
+1. Doble clic en **"Configurar KranvoOs"** del escritorio (o un clic para seleccionarlo y **Enter**). Se abre una terminal.
 2. Si te pide contraseña, escribe la de tu usuario (en el modo Live no la pide).
 3. Si no hay internet, lo dirá claramente: conéctate y pulsa **Enter** para reintentar.
 4. Al terminar verás las versiones. Compruébalo en una terminal:
@@ -87,6 +87,8 @@ el archivo `.iso`.
 5. Escribe `claude` para empezar. La primera vez te pedirá iniciar sesión con tu cuenta de Claude.
 
 En el modo Live todo se borra al apagar; para conservarlo, instala KranvoOs en el disco.
+Además, en modo Live lo que instalas se guarda en la RAM: con 4 GB puede quedarse corto para
+Claude Code + VS Code (ocupan unos 1,7 GB). Usa 8 GB de RAM o ejecútalo en el sistema ya instalado.
 
 ## Próximas fases (todavía no incluidas)
 
