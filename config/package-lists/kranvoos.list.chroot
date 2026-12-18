@@ -22,9 +22,24 @@ calamares-settings-debian
 # Sistema
 sudo
 user-setup
-firmware-linux
 intel-microcode
 amd64-microcode
+
+# Firmware non-free para hardware real: gráficas (NVIDIA, AMD, Intel), wifi,
+# red y sonido. No se incluye TODO el firmware de Debian (servidores, switches...)
+# para que la ISO no pase de 2 GB.
+firmware-linux
+firmware-linux-nonfree
+firmware-misc-nonfree
+firmware-nvidia-graphics
+firmware-amd-graphics
+firmware-realtek
+firmware-iwlwifi
+firmware-atheros
+firmware-brcm80211
+firmware-mediatek
+firmware-intel-sound
+firmware-sof-signed
 
 # Desarrollo
 git

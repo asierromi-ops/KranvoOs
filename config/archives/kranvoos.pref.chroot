@@ -1,0 +1,5 @@
+# Paquetes grandes que llegan como "recomendados" y no hacen falta.
+# Se excluyen para que la ISO quepa en GitHub Releases (límite: 2 GB por archivo).
+Package: fonts-noto fonts-noto-extra fonts-noto-cjk-extra fonts-noto-ui-extra pocketsphinx-en-us
+Pin: release *
+Pin-Priority: -1

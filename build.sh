@@ -31,15 +31,17 @@ lb config \
   --archive-areas "main contrib non-free non-free-firmware" \
   --debian-installer none \
   --bootloaders "grub-efi,syslinux" \
-  --firmware-chroot true \
+  --firmware-chroot false \
   --firmware-binary false \
+  --apt-indices false \
   --image-name kranvoos \
   --iso-application KranvoOs \
   --iso-volume KranvoOs \
   --iso-publisher KranvoOs \
   --bootappend-live "boot=live components quiet splash locales=es_ES.UTF-8 keyboard-layouts=es timezone=Europe/Madrid hostname=kranvoos"
 
-lb build
+# Bloques más grandes = mejor compresión (ISO más pequeña).
+MKSQUASHFS_OPTIONS="-b 1M" lb build
 
 # --- Comprobaciones: si algo falta, el build falla aquí y no más tarde en tu PC ---
 ls -lh ./*.iso
